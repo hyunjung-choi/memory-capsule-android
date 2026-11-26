@@ -275,8 +275,8 @@ class ConversationViewModel @Inject constructor(
             utterance.endMs
         )
 
-        val inputText = allInput.toString()
-        val outputText = allOutput.toString()
+        val inputText = allInput.toString().trim()
+        val outputText = allOutput.toString().trim()
         val inputEndedAt = startedAtMs + openTurnLastDeltaMs
         val job = viewModelScope.launch {
             val decision = retrying(DECISION_RETRY_DELAYS_MS, ::isRetryableDecisionError) {
